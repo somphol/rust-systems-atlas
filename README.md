@@ -2,11 +2,11 @@
 
 A static, zero-build field guide to Rust for experienced systems and C++ programmers. Six progressive
 stages cover moves and slices, borrowing, `Result`, traits and iterators, smart pointers, and
-lifetimes and concurrency. The 48 lessons are graded Beginner, Intermediate, and Advanced. Each is a
+lifetimes and concurrency. The 60 lessons are graded Beginner, Intermediate, and Advanced. Each is a
 four-part loop: mental model, a real compiler failure and its fix, a constraint drill with a hidden
 hint, and mastery controls.
 
-- **48 lessons** across 6 stages and 3 levels, 8 lessons per stage.
+- **60 lessons** across 6 stages and 3 levels, 10 lessons per stage.
 - **Real `rustc` diagnostics** (`E0502`-style error codes, spans, help text) paired with idiomatic fixes.
 - **Search** across titles, mental models, error codes, and drills.
 - **Stage, track, level, and mastery filters.**
@@ -22,7 +22,7 @@ hint, and mastery controls.
 | `index.html` | Semantic shell: masthead, progress strip, toolbar, dialog, toast. |
 | `style.css` | Theme tokens, editorial typography, card and code styling, responsive rules. |
 | `script.js` | Fetch + fallback, rendering, search/filtering, persistence, clipboard, Playground links. |
-| `curriculum.json` | Canonical lesson dataset (metadata + 48 lessons). |
+| `curriculum.json` | Canonical lesson dataset (metadata + 60 lessons). |
 
 `script.js` contains a generated copy of `curriculum.json` between `/*__FALLBACK_START__*/` and
 `/*__FALLBACK_END__*/`. That is why the app still works when `index.html` is opened straight from
@@ -88,11 +88,11 @@ Reset removes both status and notes after confirmation.
 
 ## Verification performed
 
-- Schema audit: 48 unique slugs, eight lessons per stage, 16 per level, every required field present,
+- Schema audit: 60 unique slugs, ten lessons per stage, 20 per level, every required field present,
   every lesson cites an `error[EXXXX]` code, no duplicated code blocks.
 - Headless Chrome interaction suite: search by error code and concept, stage/track/level/mastery
   filtering, empty state, mastery cycling, note persistence, copy feedback, theme persistence, hash
   deep links, reset dialog, export payload (including level), and zero runtime exceptions.
 - Layout checks at 1440 px, 820 px, and 390 px with zero horizontal page overflow; screenshots for
   both themes.
-- `file://` smoke test: 48 cards render from the inline fallback with the expected notice.
+- `file://` smoke test: 60 cards render from the inline fallback with the expected notice.

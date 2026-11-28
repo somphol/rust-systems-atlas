@@ -2,7 +2,7 @@
 
 ## What it is
 
-A static, zero-build teaching app for experienced systems/C++ programmers learning Rust. It ships 48
+A static, zero-build teaching app for experienced systems/C++ programmers learning Rust. It ships 60
 lessons across six stages and three levels (Beginner, Intermediate, Advanced), each structured as a
 four-part loop: mental model, a broken snippet with a realistic `rustc` diagnostic and explanation,
 an idiomatic fix, and a constraint drill with a hidden hint. Mastery marks and one note per lesson
