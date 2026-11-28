@@ -2,13 +2,14 @@
 
 A static, zero-build field guide to Rust for experienced systems and C++ programmers. Six progressive
 stages cover moves and slices, borrowing, `Result`, traits and iterators, smart pointers, and
-lifetimes and concurrency. Each lesson is a four-part loop: mental model, a real compiler failure and
-its fix, a constraint drill with a hidden hint, and mastery controls.
+lifetimes and concurrency. The 48 lessons are graded Beginner, Intermediate, and Advanced. Each is a
+four-part loop: mental model, a real compiler failure and its fix, a constraint drill with a hidden
+hint, and mastery controls.
 
-- **25 lessons** across 6 stages, every stage usable from the start.
+- **48 lessons** across 6 stages and 3 levels, 8 lessons per stage.
 - **Real `rustc` diagnostics** (`E0502`-style error codes, spans, help text) paired with idiomatic fixes.
 - **Search** across titles, mental models, error codes, and drills.
-- **Stage, track, and mastery filters.**
+- **Stage, track, level, and mastery filters.**
 - **Local progress**: mastery marks and one note per lesson in `localStorage`; JSON export and a
   confirmed reset.
 - **Dark/light editorial theme** that respects `prefers-color-scheme` and is saved per browser.
@@ -21,7 +22,7 @@ its fix, a constraint drill with a hidden hint, and mastery controls.
 | `index.html` | Semantic shell: masthead, progress strip, toolbar, dialog, toast. |
 | `style.css` | Theme tokens, editorial typography, card and code styling, responsive rules. |
 | `script.js` | Fetch + fallback, rendering, search/filtering, persistence, clipboard, Playground links. |
-| `curriculum.json` | Canonical lesson dataset (metadata + 25 lessons). |
+| `curriculum.json` | Canonical lesson dataset (metadata + 48 lessons). |
 
 `script.js` contains a generated copy of `curriculum.json` between `/*__FALLBACK_START__*/` and
 `/*__FALLBACK_END__*/`. That is why the app still works when `index.html` is opened straight from
@@ -71,9 +72,10 @@ fs.writeFileSync("script.js", js);
 '
 ```
 
-Lesson schema: `id` (slug, used as the hash anchor), `stage` (1–6), `stage_title`, `track`, `title`,
-`duration_minutes`, `mental_model`, `broken_code`, `compiler_error`, `why_it_fails`, `fixed_code`,
-`drill_prompt`, `drill_hint`. Keep `id` unique and URL-safe.
+Lesson schema: `id` (slug, used as the hash anchor), `stage` (1–6), `stage_title`, `track`, `level`
+(`Beginner` | `Intermediate` | `Advanced`), `title`, `duration_minutes`, `mental_model`,
+`broken_code`, `compiler_error`, `why_it_fails`, `fixed_code`, `drill_prompt`, `drill_hint`. Keep
+`id` unique and URL-safe. Levels follow the stage: 1–2 Beginner, 3–4 Intermediate, 5–6 Advanced.
 
 ## Storage
 
@@ -86,11 +88,11 @@ Reset removes both status and notes after confirmation.
 
 ## Verification performed
 
-- Schema audit: 25 unique slugs, all six stages covered, every required field present, every lesson
-  cites an `error[EXXXX]` code, no duplicated code blocks.
-- Headless Chrome interaction suite: search by error code, stage/track/mastery filtering, empty
-  state, mastery cycling, note persistence, copy feedback, theme persistence, hash deep links, reset
-  dialog, and zero runtime exceptions.
+- Schema audit: 48 unique slugs, eight lessons per stage, 16 per level, every required field present,
+  every lesson cites an `error[EXXXX]` code, no duplicated code blocks.
+- Headless Chrome interaction suite: search by error code and concept, stage/track/level/mastery
+  filtering, empty state, mastery cycling, note persistence, copy feedback, theme persistence, hash
+  deep links, reset dialog, export payload (including level), and zero runtime exceptions.
 - Layout checks at 1440 px, 820 px, and 390 px with zero horizontal page overflow; screenshots for
   both themes.
-- `file://` smoke test: 25 cards render from the inline fallback with the expected notice.
+- `file://` smoke test: 48 cards render from the inline fallback with the expected notice.

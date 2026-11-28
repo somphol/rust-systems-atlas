@@ -463,6 +463,35 @@ html[data-theme="light"] .icon-sun {
   display: block;
 }
 
+.stage-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.stage-level {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.stage-level[data-level="Beginner"] {
+  color: var(--ok);
+}
+
+.stage-level[data-level="Intermediate"] {
+  color: var(--warn);
+}
+
+.stage-level[data-level="Advanced"] {
+  color: var(--rust);
+}
+
 .stage-num {
   font-family: var(--font-mono);
   font-size: 9.5px;
@@ -845,11 +874,45 @@ html[data-theme="light"] .icon-sun {
   color: var(--rust);
 }
 
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.level-badge[data-level="Beginner"] {
+  color: var(--ok);
+}
+
+.level-badge[data-level="Intermediate"] {
+  color: var(--warn);
+}
+
+.level-badge[data-level="Advanced"] {
+  color: var(--rust);
+}
+
 .meta-sep {
   color: var(--line-strong);
 }
 
 .meta-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.meta-level {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -1609,6 +1672,10 @@ pre.code::-webkit-scrollbar-thumb {
   }
 
   .lesson-meta .meta-track {
+    display: none;
+  }
+
+  .meta-level .meta-sep {
     display: none;
   }
 
